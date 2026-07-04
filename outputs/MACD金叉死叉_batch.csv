@@ -1,0 +1,2 @@
+﻿strategy,stock,initial_cash,final_value,total_return,annual_return,sharpe_ratio,max_drawdown,total_trades,win_trades,lose_trades,win_rate,pnl_net
+MACD金叉死叉,000001,10000,10121.98,1.22,2.62,0,1.29,1,1,0,100.0,121.98

@@ -1,0 +1,40 @@
+# === 第三方库（从 GitHub clone，不应提交）===
+/vnpy/
+/vnpy_ctastrategy/
+/vnpy_ctabacktester/
+
+# === 敏感数据（含持仓成本价等交易数据）===
+*.db
+*.sqlite
+*.sqlite3
+quant_trade/*.db
+outputs/positions.json
+
+# === 行情数据缓存 ===
+quant_trade/data/
+
+# === 工具配置（本地环境）===
+.workbuddy/
+.codebuddy/
+.vscode/
+.idea/
+
+# === Python 缓存 ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+
+# === 测试/临时文件 ===
+quant_trade/test_portfolio.json
+quant_trade/test_universe.json
+*.tmp
+*.log
+
+# === 系统文件 ===
+.DS_Store
+Thumbs.db
+desktop.ini

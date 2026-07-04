@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>买点决策卡 v2 双策略 - 2026/07/04</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Microsoft YaHei',Arial,sans-serif; background:#f5f5f5; color:#222; line-height:1.6; padding:16px; }
+.container { max-width:920px; margin:0 auto; background:#fff; border-radius:12px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+h1 { font-size:20px; font-weight:500; border-bottom:3px solid #e94560; padding-bottom:10px; margin-bottom:8px; }
+h2 { font-size:16px; font-weight:500; color:#16213e; margin-top:20px; margin-bottom:10px; }
+.meta { color:#888; font-size:13px; margin-bottom:16px; }
+.summary { background:#f0f4ff; border-radius:8px; padding:14px 16px; margin:12px 0; font-size:14px; }
+.legend { display:flex; gap:16px; margin:12px 0; flex-wrap:wrap; font-size:13px; }
+.legend-item { display:flex; align-items:center; gap:6px; }
+.legend-dot { width:12px; height:12px; border-radius:3px; }
+.card { border:1px solid #eee; border-radius:10px; padding:16px; margin:14px 0; }
+.card-confirm { border-color:#ff9800; background:#fff8e1; }
+.card-wait { border-color:#1976d2; background:#e3f2fd; }
+.card-pass { border-color:#e94560; background:#fdecea; }
+.card-title { font-size:15px; font-weight:500; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
+.tag { display:inline-block; padding:2px 10px; border-radius:4px; font-size:12px; font-weight:500; color:#fff; }
+.tag-confirm { background:#ff9800; }
+.tag-wait { background:#1976d2; }
+.tag-pass { background:#e94560; }
+.tag-buy { background:#2e7d32; }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:6px 16px; font-size:12px; margin:8px 0; padding:8px; background:rgba(255,255,255,0.5); border-radius:6px; }
+.metrics div span:first-child { color:#888; display:block; font-size:11px; }
+.metrics div span:last-child { font-family:Consolas,monospace; font-weight:500; }
+.plans { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; }
+.plan { border-radius:8px; padding:12px; font-size:13px; }
+.plan-a { background:#e8f5e9; border:1px solid #2e7d32; }
+.plan-b { background:#e3f2fd; border:1px solid #1976d2; }
+.plan-title { font-weight:500; margin-bottom:6px; font-size:13px; }
+.plan-row { display:flex; justify-content:space-between; margin:3px 0; }
+.plan-row span:first-child { color:#666; }
+.plan-row span:last-child { font-family:Consolas,monospace; font-weight:500; }
+.plan-disabled { opacity:0.5; }
+.warning { color:#c62828; font-size:12px; margin-top:6px; }
+.alert { background:#fff3cd; border:1px solid #ffc107; border-radius:8px; padding:12px 16px; margin:12px 0; font-size:13px; }
+.alert-red { background:#fdecea; border:1px solid #e94560; }
+.footer { margin-top:24px; padding-top:12px; border-top:1px solid #eee; color:#aaa; font-size:11px; }
+@media(max-width:600px){ .plans{grid-template-columns:1fr} .metrics{grid-template-columns:1fr 1fr} .container{padding:14px} }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>买点决策卡 v2 · 双策略</h1>
+<div class="meta">生成时间：2026-07-04 | 数据基准：2026-07-03收盘 | 每只票两个买法任你选</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#2e7d32"></div>策略A：突破位买（激进，盘中放量突破时买）</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1976d2"></div>策略B：回踩位买（稳健，盘中回踩均线时买）</div>
+</div>
+
+<div class="summary">
+  <strong>用法：</strong>白天盯盘时，每只票看两个价位——<br>
+  • 盘中放量突破 <b>策略A买入价</b> → 买，止损设A的止损价<br>
+  • 盘中回踩到 <b>策略B买入价</b> 企稳 → 买，止损设B的止损价<br>
+  • 两个价位都没到 → 不操作，等<br>
+  <strong>止损铁律：</strong>买入价下方3%，到了立即走，不犹豫
+</div>
+
+<h2>可关注（待确认/等回踩）</h2>
+
+<div class="card card-wait">
+  <div class="card-title">恒瑞医药 sh600276 <span class="tag tag-wait">待确认</span></div>
+  <div class="metrics">
+    <div><span>现价</span><span>54.45</span></div>
+    <div><span>今日/5日</span><span>+1.8% / +11.9%</span></div>
+    <div><span>量比</span><span>0.84 缩量</span></div>
+    <div><span>追高风险</span><span>中高</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan plan-a">
+      <div class="plan-title">A. 突破位买</div>
+      <div class="plan-row"><span>买入价</span><span>54.52</span></div>
+      <div class="plan-row"><span>止损价</span><span>52.88</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>45手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#2e7d32">放量站上54.52，尾盘确认不回落再买</div>
+    </div>
+    <div class="plan plan-b">
+      <div class="plan-title">B. 回踩5日线买</div>
+      <div class="plan-row"><span>买入价</span><span>53.34</span></div>
+      <div class="plan-row"><span>止损价</span><span>51.74</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>46手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#1976d2">回踩53.34企稳，缩量不破再买</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-wait">
+  <div class="card-title">领益智造 sz002600 <span class="tag tag-wait">待确认</span></div>
+  <div class="metrics">
+    <div><span>现价</span><span>18.02</span></div>
+    <div><span>今日/5日</span><span>+4.9% / +9.8%</span></div>
+    <div><span>量比</span><span>1.29 缩量</span></div>
+    <div><span>追高风险</span><span>中高</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan plan-a">
+      <div class="plan-title">A. 突破位买</div>
+      <div class="plan-row"><span>买入价</span><span>18.54</span></div>
+      <div class="plan-row"><span>止损价</span><span>17.98</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>134手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#2e7d32">放量站上18.54确认</div>
+    </div>
+    <div class="plan plan-b">
+      <div class="plan-title">B. 回踩5日线买</div>
+      <div class="plan-row"><span>买入价</span><span>17.22</span></div>
+      <div class="plan-row"><span>止损价</span><span>16.70</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>145手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#1976d2">回踩17.22企稳</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-wait">
+  <div class="card-title">紫金矿业 sh601899 <span class="tag tag-wait">待确认</span></div>
+  <div class="metrics">
+    <div><span>现价</span><span>27.82</span></div>
+    <div><span>今日/5日</span><span>+5.8% / +10.8%</span></div>
+    <div><span>量比</span><span>1.47</span></div>
+    <div><span>追高风险</span><span>中高</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan plan-a">
+      <div class="plan-title">A. 突破位买</div>
+      <div class="plan-row"><span>买入价</span><span>30.97</span></div>
+      <div class="plan-row"><span>止损价</span><span>30.04</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>80手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#2e7d32">等放量突破30.97</div>
+    </div>
+    <div class="plan plan-b">
+      <div class="plan-title">B. 回踩5日线买</div>
+      <div class="plan-row"><span>买入价</span><span>26.03</span></div>
+      <div class="plan-row"><span>止损价</span><span>25.25</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>96手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#1976d2">回踩26.03企稳</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-wait">
+  <div class="card-title">中金黄金 sh600489 <span class="tag tag-wait">待确认</span></div>
+  <div class="metrics">
+    <div><span>现价</span><span>20.34</span></div>
+    <div><span>今日/5日</span><span>+6.5% / +11.1%</span></div>
+    <div><span>量比</span><span>1.8 放量</span></div>
+    <div><span>追高风险</span><span>中高</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan plan-a">
+      <div class="plan-title">A. 突破位买</div>
+      <div class="plan-row"><span>买入价</span><span>22.94</span></div>
+      <div class="plan-row"><span>止损价</span><span>22.25</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>108手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#2e7d32">等放量突破22.94</div>
+    </div>
+    <div class="plan plan-b">
+      <div class="plan-title">B. 回踩10日线买</div>
+      <div class="plan-row"><span>买入价</span><span>19.32</span></div>
+      <div class="plan-row"><span>止损价</span><span>18.74</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>129手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#1976d2">偏离5日线8.4%，等回踩10日线19.32</div>
+    </div>
+  </div>
+  <div class="warning">⚠ 近5日涨11.1%；偏离5日线8.4%短期超买</div>
+</div>
+
+<h2>等回调（策略B为主）</h2>
+
+<div class="card card-confirm">
+  <div class="card-title">紫光股份 sz000938 <span class="tag tag-confirm">等回调</span></div>
+  <div class="metrics">
+    <div><span>现价</span><span>30.28</span></div>
+    <div><span>今日/5日</span><span>+4.3% / <b style="color:#c62828">+18.2%</b></span></div>
+    <div><span>量比</span><span>1.12 缩量</span></div>
+    <div><span>追高风险</span><span style="color:#c62828">高</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan plan-a plan-disabled">
+      <div class="plan-title">A. 突破位买</div>
+      <div class="plan-row"><span>买入价</span><span>30.15</span></div>
+      <div class="plan-row"><span>止损价</span><span>29.24</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#999">5日涨18%过高，不建议追突破</div>
+    </div>
+    <div class="plan plan-b">
+      <div class="plan-title">B. 回踩5日线买（推荐）</div>
+      <div class="plan-row"><span>买入价</span><span>28.87</span></div>
+      <div class="plan-row"><span>止损价</span><span>28.00</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>86手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#1976d2">必须等回调到28.87</div>
+    </div>
+  </div>
+  <div class="warning">⚠ 近5日涨18.2%，追高风险极大</div>
+</div>
+
+<div class="card card-confirm">
+  <div class="card-title">中国船舶 sh600150 <span class="tag tag-confirm">等回调</span></div>
+  <div class="metrics">
+    <div><span>现价</span><span>37.15</span></div>
+    <div><span>今日/5日</span><span>+8.1% / +11.2%</span></div>
+    <div><span>量比</span><span>1.71 放量</span></div>
+    <div><span>追高风险</span><span>中高</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan plan-a plan-disabled">
+      <div class="plan-title">A. 突破位买</div>
+      <div style="margin-top:6px;font-size:12px;color:#999">今日涨8%，明天高开不追</div>
+    </div>
+    <div class="plan plan-b">
+      <div class="plan-title">B. 回踩5日线买（推荐）</div>
+      <div class="plan-row"><span>买入价</span><span>34.82</span></div>
+      <div class="plan-row"><span>止损价</span><span>33.78</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>71手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#1976d2">等回踩34.82</div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-confirm">
+  <div class="card-title">四川黄金 sz001337 <span class="tag tag-confirm">等回调</span></div>
+  <div class="metrics">
+    <div><span>现价</span><span>41.21</span></div>
+    <div><span>今日/5日</span><span>+10%(涨停) / +12.3%</span></div>
+    <div><span>量比</span><span>0.97 缩量</span></div>
+    <div><span>追高风险</span><span>中高</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan plan-a plan-disabled">
+      <div class="plan-title">A. 突破位买</div>
+      <div style="margin-top:6px;font-size:12px;color:#999">今日涨停，明天高开不追</div>
+    </div>
+    <div class="plan plan-b">
+      <div class="plan-title">B. 回踩10日线买（推荐）</div>
+      <div class="plan-row"><span>买入价</span><span>38.56</span></div>
+      <div class="plan-row"><span>止损价</span><span>37.40</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div class="plan-row"><span>手数(25万)</span><span>64手</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#1976d2">偏离5日线9.3%，等回踩10日线38.56</div>
+    </div>
+  </div>
+</div>
+
+<h2>坚决不追</h2>
+
+<div class="card card-pass">
+  <div class="card-title">蓝晓科技 sz300487 <span class="tag tag-pass">不追</span></div>
+  <div class="metrics">
+    <div><span>现价</span><span>74.58</span></div>
+    <div><span>今日/5日</span><span>+10.5% / <b style="color:#c62828">+32.9%</b></span></div>
+    <div><span>偏离5日线</span><span style="color:#c62828">+13.7%</span></div>
+    <div><span>追高风险</span><span style="color:#c62828">高</span></div>
+  </div>
+  <div class="plans">
+    <div class="plan plan-a plan-disabled">
+      <div class="plan-title">A. 突破位买</div>
+      <div style="margin-top:6px;font-size:12px;color:#999">坚决不追</div>
+    </div>
+    <div class="plan plan-b">
+      <div class="plan-title">B. 回踩10日线（深度回调）</div>
+      <div class="plan-row"><span>买入价</span><span>62.45</span></div>
+      <div class="plan-row"><span>止损价</span><span>60.58</span></div>
+      <div class="plan-row"><span>最大亏损</span><span>-3.0%</span></div>
+      <div style="margin-top:6px;font-size:12px;color:#1976d2">5天涨33%，至少回调到62才考虑</div>
+    </div>
+  </div>
+  <div class="warning">⚠ 5日涨32.9%！偏离5日线13.7%！追进去大概率站岗</div>
+</div>
+
+<div class="alert alert-red">
+  <strong>白天盯盘执行要点：</strong><br>
+  1. <b>先卖后买</b>：9:30 先减仓明泰+宝新，回收资金<br>
+  2. <b>挂条件单</b>：对想买的票，按策略A/B的买入价挂条件单（突破买入/限价买入）<br>
+  3. <b>止损单同步挂</b>：买入的同时挂好止损单，跌破自动卖<br>
+  4. <b>不追高</b>：今天涨停/涨8%以上的票，明天高开5%以上绝对不追<br>
+  5. <b>宁可错过</b>：8只票没到买入价就不买，等。市场不缺机会，缺的是纪律
+</div>
+
+<div class="alert">
+  <strong>止损铁律（3%线，比8%更严）：</strong><br>
+  追高/突破买入的票，止损设在买入价下方3%。因为追高票一旦破位，跌起来很快，3%止损能把单笔亏损控制在7500元以内。<br>
+  这不是"频繁止损"，是<b>小亏快跑</b>——你今年亏的20万，就是因为8%都不舍得砍。
+</div>
+
+<div class="footer">
+  双策略买点评估 v2 | 数据源：腾讯自选股 | 止损3%线针对追高票，趋势票仍用8%<br>
+  买入后请用 hold_manager.py add 录入数据库，系统自动跟踪止损
+</div>
+
+</div>
+</body>
+</html>

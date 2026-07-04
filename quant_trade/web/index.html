@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>量化交易系统</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Microsoft YaHei',-apple-system,sans-serif; background:#f0f2f5; color:#1a1a2e; }
+.nav { background:#16213e; color:#fff; padding:0 24px; height:56px; display:flex; align-items:center; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+.nav-title { font-size:18px; font-weight:500; margin-right:32px; }
+.nav-tabs { display:flex; gap:4px; }
+.nav-tab { padding:8px 18px; border-radius:6px; cursor:pointer; font-size:14px; transition:.2s; color:#a0aec0; }
+.nav-tab:hover { background:rgba(255,255,255,.1); color:#fff; }
+.nav-tab.active { background:#e94560; color:#fff; }
+.nav-date { margin-left:auto; font-size:12px; color:#a0aec0; }
+.container { max-width:1100px; margin:24px auto; padding:0 16px; }
+
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
+.card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+.card-label { font-size:12px; color:#888; margin-bottom:8px; }
+.card-value { font-size:28px; font-weight:500; color:#16213e; }
+.card-sub { font-size:12px; margin-top:4px; }
+.card-sub.up { color:#e94560; }
+.card-sub.down { color:#2e7d32; }
+
+.panel { background:#fff; border-radius:12px; padding:24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+.panel-title { font-size:16px; font-weight:500; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; }
+.panel-actions { display:flex; gap:8px; }
+
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { background:#f7f8fc; color:#4a5568; padding:10px 12px; text-align:left; font-weight:500; font-size:12px; border-bottom:2px solid #e2e8f0; }
+td { padding:12px; border-bottom:1px solid #edf2f7; }
+tr:hover { background:#f7fafc; }
+
+.tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:500; }
+.tag-sell { background:#fdecea; color:#c62828; }
+.tag-watch { background:#fff8e1; color:#e65100; }
+.tag-hold { background:#e8f5e9; color:#2e7d32; }
+.tag-odd-ok { background:#e8f5e9; color:#2e7d32; }
+.tag-odd-no { background:#fdecea; color:#c62828; }
+
+.btn { padding:6px 16px; border:none; border-radius:6px; cursor:pointer; font-size:13px; transition:.2s; }
+.btn-primary { background:#e94560; color:#fff; }
+.btn-primary:hover { background:#d63851; }
+.btn-default { background:#edf2f7; color:#4a5568; }
+.btn-default:hover { background:#e2e8f0; }
+.btn-sm { padding:4px 10px; font-size:12px; }
+
+input, select { padding:6px 12px; border:1px solid #e2e8f0; border-radius:6px; font-size:13px; outline:none; }
+input:focus { border-color:#e94560; }
+.input-row { display:flex; gap:8px; margin-bottom:12px; align-items:center; flex-wrap:wrap; }
+.input-row label { font-size:13px; color:#666; min-width:60px; }
+
+.loading { text-align:center; padding:40px; color:#999; }
+.empty { text-align:center; padding:40px; color:#999; }
+
+.plan-box { background:#f7f8fc; border-radius:8px; padding:16px; margin:12px 0; font-size:13px; line-height:1.8; }
+.plan-section { margin:8px 0; }
+.plan-section-title { font-weight:500; color:#16213e; margin-bottom:4px; }
+.odd-compare { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:8px 0; }
+.odd-box { padding:8px; border-radius:6px; text-align:center; }
+.odd-atr { background:#e3f2fd; }
+.odd-fib { background:#fff3e0; }
+.odd-best { background:#e8f5e9; }
+.odd-label { font-size:11px; color:#666; }
+.odd-value { font-size:18px; font-weight:500; color:#16213e; }
+
+.modal-overlay { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.5); z-index:200; display:none; align-items:center; justify-content:center; }
+.modal-overlay.show { display:flex; }
+.modal { background:#fff; border-radius:12px; padding:24px; width:90%; max-width:500px; }
+.modal-title { font-size:18px; font-weight:500; margin-bottom:16px; }
+
+.page { display:none; }
+.page.active { display:block; }
+
+@media(max-width:768px){ .cards{grid-template-columns:repeat(2,1fr)} .odd-compare{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-title">📊 量化交易系统</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showPage('dashboard')">总览</div>
+    <div class="nav-tab" onclick="showPage('holdings')">持仓</div>
+    <div class="nav-tab" onclick="showPage('plan')">交易计划</div>
+    <div class="nav-tab" onclick="showPage('xianren')">仙人指路</div>
+    <div class="nav-tab" onclick="showPage('history')">历史</div>
+  </div>
+  <div class="nav-date" id="navDate"></div>
+</div>
+
+<div class="container">
+
+<!-- 总览页 -->
+<div class="page active" id="page-dashboard">
+  <div class="cards" id="summaryCards"></div>
+  <div class="panel">
+    <div class="panel-title">
+      持仓快报
+      <button class="btn btn-primary btn-sm" onclick="runCheck()">刷新检测</button>
+    </div>
+    <div id="quickHoldings"><div class="loading">加载中...</div></div>
+  </div>
+</div>
+
+<!-- 持仓页 -->
+<div class="page" id="page-holdings">
+  <div class="panel">
+    <div class="panel-title">
+      当前持仓
+      <div class="panel-actions">
+        <button class="btn btn-primary btn-sm" onclick="runCheck()">检测信号</button>
+        <button class="btn btn-default btn-sm" onclick="showAddModal()">+ 添加持仓</button>
+      </div>
+    </div>
+    <div id="holdingsTable"><div class="loading">加载中...</div></div>
+  </div>
+  <div class="panel" id="checkResult" style="display:none">
+    <div class="panel-title">信号检测结果</div>
+    <div id="checkTable"></div>
+  </div>
+</div>
+
+<!-- 交易计划页 -->
+<div class="page" id="page-plan">
+  <div class="panel">
+    <div class="panel-title">生成交易计划</div>
+    <div class="input-row">
+      <label>代码</label><input id="planCode" placeholder="sh601899" style="width:140px">
+      <label>名称</label><input id="planName" placeholder="紫金矿业" style="width:120px">
+      <label>信号</label>
+      <select id="planSignal">
+        <option value="通用">通用</option>
+        <option value="MACD金叉">MACD金叉</option>
+        <option value="均线多头">均线多头</option>
+        <option value="布林突破">布林突破</option>
+      </select>
+      <button class="btn btn-primary" onclick="getPlan()">生成计划</button>
+    </div>
+    <div id="planResult"><div class="empty">输入股票代码，点击生成计划</div></div>
+  </div>
+</div>
+
+<!-- 仙人指路页 -->
+<div class="page" id="page-xianren">
+  <div class="panel">
+    <div class="panel-title">仙人指路检测</div>
+    <div class="input-row">
+      <label>代码</label><input id="xrCode" placeholder="sz301368" style="width:140px">
+      <label>名称</label><input id="xrName" placeholder="丰立智能" style="width:120px">
+      <button class="btn btn-primary" onclick="checkXianren()">检测形态</button>
+    </div>
+    <div id="xrResult"><div class="empty">输入股票代码，检测仙人指路形态</div></div>
+  </div>
+</div>
+
+<!-- 历史页 -->
+<div class="page" id="page-history">
+  <div class="panel">
+    <div class="panel-title">交易历史</div>
+    <div id="historyTable"><div class="loading">加载中...</div></div>
+  </div>
+</div>
+
+</div>
+
+<!-- 添加持仓弹窗 -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-title">添加持仓</div>
+    <div class="input-row"><label>代码</label><input id="addCode" placeholder="sh601899" style="width:200px"></div>
+    <div class="input-row"><label>名称</label><input id="addName" placeholder="紫金矿业" style="width:200px"></div>
+    <div class="input-row"><label>买入价</label><input id="addPrice" type="number" step="0.01" style="width:140px"></div>
+    <div class="input-row"><label>手数</label><input id="addLots" type="number" style="width:140px"></div>
+    <div class="input-row"><label>买入日</label><input id="addDate" type="date" style="width:160px"></div>
+    <div class="input-row"><label>信号</label>
+      <select id="addSignal">
+        <option value="通用">通用</option>
+        <option value="MACD金叉">MACD金叉</option>
+        <option value="均线多头">均线多头</option>
+        <option value="布林突破">布林突破</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button class="btn btn-default" onclick="hideAddModal()">取消</button>
+      <button class="btn btn-primary" onclick="submitAdd()">确认添加</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '';
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'dashboard') loadDashboard();
+  if (name === 'holdings') loadHoldings();
+  if (name === 'history') loadHistory();
+}
+
+async function api(url, opts) {
+  const r = await fetch(API + url, opts);
+  return r.json();
+}
+
+// ====== 总览 ======
+async function loadDashboard() {
+  const s = await api('/api/summary');
+  document.getElementById('navDate').textContent = s.date;
+  document.getElementById('summaryCards').innerHTML = `
+    <div class="card"><div class="card-label">总资金</div><div class="card-value">¥${(s.capital/10000).toFixed(0)}万</div></div>
+    <div class="card"><div class="card-label">已投入</div><div class="card-value">¥${(s.total_cost/10000).toFixed(1)}万</div><div class="card-sub">持仓${s.holding_count}只</div></div>
+    <div class="card"><div class="card-value ${s.available>s.total_cost?'up':'down'}">¥${(s.available/10000).toFixed(1)}万</div><div class="card-label">可用资金</div></div>
+    <div class="card"><div class="card-label">累计盈亏</div><div class="card-value ${s.total_pnl>=0?'up':'down'}">${s.total_pnl>=0?'+':''}¥${(s.total_pnl/10000).toFixed(1)}万</div><div class="card-sub">已平仓${s.history_count}笔</div></div>
+  `;
+  loadQuickHoldings();
+}
+
+async function loadQuickHoldings() {
+  const holdings = await api('/api/holdings');
+  if (!holdings.length) { document.getElementById('quickHoldings').innerHTML = '<div class="empty">暂无持仓</div>'; return; }
+  let html = '<table><thead><tr><th>股票</th><th>买入价</th><th>手数</th><th>成本</th><th>信号</th></tr></thead><tbody>';
+  holdings.forEach(h => {
+    html += `<tr><td><b>${h.name}</b><br><span style="color:#999;font-size:11px">${h.code}</span></td>
+    <td>${h.buy_price||'—'}</td><td>${h.lots||'—'}</td>
+    <td>${h.cost?('¥'+(h.cost/10000).toFixed(1)+'万'):'—'}</td>
+    <td>${h.signal_type||'—'}</td></tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('quickHoldings').innerHTML = html;
+}
+
+// ====== 持仓 ======
+async function loadHoldings() {
+  const holdings = await api('/api/holdings');
+  if (!holdings.length) { document.getElementById('holdingsTable').innerHTML = '<div class="empty">暂无持仓，点击添加</div>'; return; }
+  let html = '<table><thead><tr><th>ID</th><th>股票</th><th>买入价</th><th>买入日</th><th>手数</th><th>成本</th><th>信号</th><th>操作</th></tr></thead><tbody>';
+  holdings.forEach(h => {
+    html += `<tr><td>${h.id}</td>
+    <td><b>${h.name}</b><br><span style="color:#999;font-size:11px">${h.code}</span></td>
+    <td>${h.buy_price||'—'}</td><td>${h.buy_date||'—'}</td>
+    <td>${h.lots||'—'}</td>
+    <td>${h.cost?('¥'+h.cost.toLocaleString()):'—'}</td>
+    <td>${h.signal_type||'—'}</td>
+    <td><button class="btn btn-default btn-sm" onclick="closeHolding('${h.code}','${h.name}')">平仓</button></td></tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('holdingsTable').innerHTML = html;
+}
+
+async function runCheck() {
+  document.getElementById('checkResult').style.display = 'block';
+  document.getElementById('checkTable').innerHTML = '<div class="loading">检测中...</div>';
+  const results = await api('/api/check', {method:'POST'});
+  if (!results.length) { document.getElementById('checkTable').innerHTML = '<div class="empty">无持仓</div>'; return; }
+  let html = '<table><thead><tr><th>股票</th><th>现价</th><th>盈亏</th><th>MACD</th><th>均线</th><th>持仓赔率</th><th>卖出信号</th><th>建议</th></tr></thead><tbody>';
+  results.forEach(r => {
+    if (r.error) { html += `<tr><td>${r.name}</td><td colspan="7">${r.error}</td></tr>`; return; }
+    const actionTag = r.action==='卖出'?'tag-sell':(r.action==='观望/减仓'?'tag-watch':'tag-hold');
+    const holdOdd = r.hold_odd || 0;
+    const oddTag = holdOdd >= 2 ? 'tag-odd-ok' : 'tag-odd-no';
+    html += `<tr>
+      <td><b>${r.name}</b></td><td>${r.price}</td>
+      <td style="color:${r.pnl_pct<0?'#c62828':'#2e7d32'}">${r.pnl_pct!==null?(r.pnl_pct>0?'+':'')+r.pnl_pct+'%':'—'}</td>
+      <td>${r.macd_golden?'金叉✓':'死叉✗'}</td>
+      <td>${r.ma_bull?'多头✓':'非多头'}</td>
+      <td><span class="tag ${oddTag}">${holdOdd}:1</span></td>
+      <td>${r.sell_signals.length?r.sell_signals.join(', '):'<span style="color:#2e7d32">正常</span>'}</td>
+      <td><span class="tag ${actionTag}">${r.action}</span></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('checkTable').innerHTML = html;
+}
+
+// ====== 交易计划 ======
+async function getPlan() {
+  const code = document.getElementById('planCode').value.trim();
+  if (!code) return;
+  const name = document.getElementById('planName').value.trim() || code;
+  const signal = document.getElementById('planSignal').value;
+  document.getElementById('planResult').innerHTML = '<div class="loading">生成中...</div>';
+  const p = await api(`/api/plan/${code}?name=${encodeURIComponent(name)}&signal=${encodeURIComponent(signal)}`);
+  if (p.error) { document.getElementById('planResult').innerHTML = `<div class="empty">${p.error}</div>`; return; }
+
+  const or = p.odd_ratios || {};
+  const atr = or.atr || {};
+  const fib = or.fib || {};
+  const conservative = p.conservative_odd || p.composite_odd || 0;
+  const passed = p.passed;
+
+  document.getElementById('planResult').innerHTML = `
+    <div class="plan-box">
+      <div class="plan-section">
+        <div class="plan-section-title">📊 ${p.name} ${p.code} | ${p.signal_type}</div>
+        <div>现价:${p.price} | 今日:${p.chg_today>0?'+':''}${p.chg_today}% | 5日:${p.chg_5d>0?'+':''}${p.chg_5d}% | 量比:${p.vol_ratio} | 追高风险:${p.chase_risk}</div>
+      </div>
+      <div class="plan-section">
+        <div class="plan-section-title">买入</div>
+        <div>买入价: <b>${p.entry_price}</b> (${p.entry_mode}) | 建议: ${p.buy_action}</div>
+      </div>
+      <div class="plan-section">
+        <div class="plan-section-title">止损 (ATR自适应)</div>
+        <div>ATR:${p.atr} | 止损价: <b style="color:#c62828">${p.stop_loss}</b> (${p.stop_pct}%)</div>
+      </div>
+      <div class="plan-section">
+        <div class="plan-section-title">仓位 (2%风险反推)</div>
+        <div>手数: ${p.lots}手 (${p.shares}股) | 仓位: ¥${(p.position_value/10000).toFixed(1)}万 | 最大亏损: ¥${Math.abs(p.max_loss).toLocaleString()}</div>
+      </div>
+      <div class="plan-section">
+        <div class="plan-section-title">目标位 & 分批止盈</div>
+        <div>T1: ${p.t1} (赔率${p.odd_t1}:1) → 平50%</div>
+        <div>T2: ${p.t2} (赔率${p.odd_t2}:1) → 平30%</div>
+        <div>T3: ${p.t3} (赔率${p.odd_t3}:1) → 平20%</div>
+      </div>
+    </div>
+    <div class="plan-box">
+      <div class="plan-section-title">赔率双方法对比</div>
+      <div class="odd-compare">
+        <div class="odd-box odd-atr">
+          <div class="odd-label">ATR波动率法<br>(最科学)</div>
+          <div class="odd-value">${atr.odd||0}:1</div>
+          <div style="font-size:11px;color:#666">止损${atr.stop_loss} 目标${atr.target}</div>
+        </div>
+        <div class="odd-box odd-fib">
+          <div class="odd-label">斐波那契投影法<br>(最专业)</div>
+          <div class="odd-value">${fib.composite_odd||0}:1</div>
+          <div style="font-size:11px;color:#666">T1:${fib.t1} T2:${fib.t2} T3:${fib.t3}</div>
+        </div>
+        <div class="odd-box odd-best">
+          <div class="odd-label">保守综合<br>(取最低)</div>
+          <div class="odd-value">${conservative}:1</div>
+          <div style="font-size:11px;color:${passed?'#2e7d32':'#c62828'}">${passed?'✓ 合格':'✗ 不足'} (≥2:1)</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ====== 仙人指路 ======
+async function checkXianren() {
+  const code = document.getElementById('xrCode').value.trim();
+  if (!code) return;
+  const name = document.getElementById('xrName').value.trim() || code;
+  document.getElementById('xrResult').innerHTML = '<div class="loading">检测中...</div>';
+  const r = await api(`/api/xianren/${code}?name=${encodeURIComponent(name)}`);
+  if (!r || !r.match) {
+    document.getElementById('xrResult').innerHTML = `<div class="plan-box">✗ 不符合仙人指路形态${r&&r.reason?'<br>原因: '+r.reason:''}</div>`;
+    return;
+  }
+  document.getElementById('xrResult').innerHTML = `
+    <div class="plan-box">
+      <div class="plan-section-title">✓ 符合仙人指路形态!</div>
+      <div>日期: ${r.date} (${r.days_ago}天前)</div>
+      <div>K线: 开${r.open} 高${r.high} 低${r.low} 收${r.close}</div>
+      <div>上影线: ${r.upper_shadow} (实体${r.body}的${(r.upper_shadow/r.body).toFixed(1)}倍)</div>
+      <div>量比: ${r.vol_ratio} (温和✓) | 前5日涨幅: ${r.chg_5d>0?'+':''}${r.chg_5d}%</div>
+      ${r.already_pumped ? `<div style="color:#c62828;margin-top:8px">⚠ 形态后已拉升 ${r.pump_pct>0?'+':''}${r.pump_pct}% (现价${r.latest_price}) → 错过最佳买点</div>` : `
+      <div style="margin-top:12px">
+        <div class="plan-section-title">交易计划</div>
+        <div>止损位: <b style="color:#c62828">${r.stop_loss}</b> (上影低点-2%)</div>
+        <div>目标位: ${r.target} | 基础赔率: ${r.odd}:1</div>
+        <div>ATR法赔率: ${r.atr_odd||0}:1 | 斐波那契法: ${r.fib_odd||0}:1 | 保守: ${r.conservative_odd||r.odd}:1</div>
+        <div style="margin-top:8px;color:#e65100">买入条件: 次日高开+量比>1.5，半路跟进</div>
+      </div>`}
+    </div>
+  `;
+}
+
+// ====== 历史 ======
+async function loadHistory() {
+  const h = await api('/api/history');
+  if (!h.length) { document.getElementById('historyTable').innerHTML = '<div class="empty">暂无历史记录</div>'; return; }
+  let html = '<table><thead><tr><th>ID</th><th>股票</th><th>买入价</th><th>卖出价</th><th>盈亏</th><th>买入日</th><th>卖出日</th></tr></thead><tbody>';
+  h.forEach(r => {
+    const pnl = r.close_pnl || 0;
+    html += `<tr><td>${r.id}</td>
+    <td><b>${r.name}</b><br><span style="color:#999;font-size:11px">${r.code}</span></td>
+    <td>${r.buy_price||'—'}</td><td>${r.close_price||'—'}</td>
+    <td style="color:${pnl>=0?'#e94560':'#2e7d32'}">${pnl>=0?'+':''}¥${pnl.toLocaleString()}</td>
+    <td>${r.buy_date||'—'}</td><td>${r.closed_at||'—'}</td></tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('historyTable').innerHTML = html;
+}
+
+// ====== 添加/平仓 ======
+function showAddModal() { document.getElementById('addModal').classList.add('show'); }
+function hideAddModal() { document.getElementById('addModal').classList.remove('show'); }
+
+async function submitAdd() {
+  const data = {
+    code: document.getElementById('addCode').value.trim(),
+    name: document.getElementById('addName').value.trim(),
+    buy_price: parseFloat(document.getElementById('addPrice').value) || null,
+    lots: parseInt(document.getElementById('addLots').value) || null,
+    buy_date: document.getElementById('addDate').value || null,
+    signal_type: document.getElementById('addSignal').value,
+  };
+  if (!data.code || !data.name) { alert('请输入代码和名称'); return; }
+  await api('/api/holding', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+  hideAddModal();
+  loadHoldings();
+  loadDashboard();
+  ['addCode','addName','addPrice','addLots','addDate'].forEach(id => document.getElementById(id).value='');
+}
+
+async function closeHolding(code, name) {
+  const price = prompt(`平仓 ${name}(${code})\n请输入卖出价:`);
+  if (!price) return;
+  await api(`/api/holding/${code}/close`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({price:parseFloat(price)})});
+  loadHoldings();
+  loadDashboard();
+}
+
+// 初始化
+loadDashboard();
+</script>
+</body>
+</html>

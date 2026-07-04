@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>下周一交易计划 - 2026/07/06</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Microsoft YaHei',Arial,sans-serif; background:#f5f5f5; color:#222; line-height:1.6; padding:16px; }
+  .container { max-width:900px; margin:0 auto; background:#fff; border-radius:12px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+  h1 { font-size:20px; font-weight:500; border-bottom:3px solid #e94560; padding-bottom:10px; margin-bottom:8px; }
+  h2 { font-size:16px; font-weight:500; color:#16213e; margin-top:24px; margin-bottom:10px; }
+  .meta { color:#888; font-size:13px; margin-bottom:16px; }
+  .summary { background:#f0f4ff; border-radius:8px; padding:14px 16px; margin:12px 0; font-size:14px; }
+  .summary strong { color:#16213e; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13px; }
+  th { background:#16213e; color:#fff; padding:10px 8px; text-align:left; font-weight:500; }
+  td { padding:9px 8px; border-bottom:1px solid #eee; }
+  tr:nth-child(even) { background:#f9f9f9; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:500; }
+  .tag-dual { background:#fce4ec; color:#c62828; }
+  .tag-macd { background:#e8f5e9; color:#2e7d32; }
+  .tag-ma { background:#fff3e0; color:#e65100; }
+  .tag-boll { background:#e3f2fd; color:#1565c0; }
+  .highlight { background:#fff9c4; }
+  .alert { background:#fff3cd; border:1px solid #ffc107; border-radius:8px; padding:12px 16px; margin:12px 0; font-size:13px; }
+  .alert-red { background:#fdecea; border:1px solid #e94560; }
+  .step { display:flex; gap:12px; margin:8px 0; align-items:flex-start; }
+  .step-num { background:#e94560; color:#fff; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+  .step-content { font-size:13px; padding-top:2px; }
+  .footer { margin-top:24px; padding-top:12px; border-top:1px solid #eee; color:#aaa; font-size:11px; }
+  .price-cell { font-family:Consolas,monospace; }
+  .up { color:#e94560; font-weight:500; }
+  .down { color:#2e7d32; font-weight:500; }
+  @media(max-width:600px){ .container{padding:14px} table{font-size:12px} th,td{padding:6px 4px} }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>下周一交易计划</h1>
+<div class="meta">生成时间：2026-07-04 11:50 | 目标交易日：2026-07-06（周一）| 数据截止：2026-07-03 收盘</div>
+
+<div class="summary">
+  <strong>资金：</strong>200万 &nbsp;|&nbsp;
+  <strong>选股方式：</strong>全市场技术信号扫描 + 评分/资金二次筛选 &nbsp;|&nbsp;
+  <strong>候选：</strong>8只 &nbsp;|&nbsp;
+  <strong>单票仓位：</strong>12.5%（约25万/只）
+</div>
+
+<h2>一、选股逻辑</h2>
+<div class="summary" style="font-size:13px;">
+  用 3 个技术策略扫描全 A 股（2026-07-03 收盘数据），再用评分/资金流入做二次筛选：<br>
+  <strong>① MACD 金叉</strong>（693只命中）→ 按综合评分排序，取 TOP4<br>
+  <strong>② 均线多头发散</strong>（437只命中）→ 按主力5日净流入排序，取 TOP3<br>
+  <strong>③ 布林带上轨突破</strong>（37只命中）→ 按综合评分排序，取 TOP1<br>
+  <span style="color:#c62828;">★ 中金黄金同时命中①和③（双重共振），最高优先级</span>
+</div>
+
+<h2>二、买入候选清单</h2>
+<table>
+  <thead>
+    <tr>
+      <th>优先</th>
+      <th>代码</th>
+      <th>名称</th>
+      <th>信号类型</th>
+      <th>综合评分</th>
+      <th>主力5日净流入</th>
+      <th>建议仓位</th>
+      <th>买入理由</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="highlight">
+      <td>1</td>
+      <td>sh600489</td>
+      <td>中金黄金</td>
+      <td><span class="tag tag-dual">MACD+布林 双重共振</span></td>
+      <td>85.21</td>
+      <td>—</td>
+      <td>25万</td>
+      <td>双重信号共振，概率最高</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>sz001337</td>
+      <td>四川黄金</td>
+      <td><span class="tag tag-macd">MACD金叉</span></td>
+      <td>86.31</td>
+      <td>—</td>
+      <td>25万</td>
+      <td>评分全场最高</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>sh600150</td>
+      <td>中国船舶</td>
+      <td><span class="tag tag-macd">MACD金叉</span></td>
+      <td>85.47</td>
+      <td>—</td>
+      <td>25万</td>
+      <td>评分第二，制造龙头</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>sh601899</td>
+      <td>紫金矿业</td>
+      <td><span class="tag tag-macd">MACD金叉</span></td>
+      <td>84.30</td>
+      <td>—</td>
+      <td>25万</td>
+      <td>黄金龙头，基本面评分91.48</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>sz002600</td>
+      <td>领益智造</td>
+      <td><span class="tag tag-ma">均线多头</span></td>
+      <td>—</td>
+      <td class="up">+18.99亿</td>
+      <td>25万</td>
+      <td>主力5日净流入第一</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>sz000938</td>
+      <td>紫光股份</td>
+      <td><span class="tag tag-ma">均线多头</span></td>
+      <td>—</td>
+      <td class="up">+18.11亿</td>
+      <td>25万</td>
+      <td>主力流入第二，科技板块</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>sh600276</td>
+      <td>恒瑞医药</td>
+      <td><span class="tag tag-ma">均线多头</span></td>
+      <td>—</td>
+      <td class="up">+12.63亿</td>
+      <td>25万</td>
+      <td>医药龙头，主力持续流入</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>sz300487</td>
+      <td>蓝晓科技</td>
+      <td><span class="tag tag-boll">布林突破</span></td>
+      <td>83.62</td>
+      <td>—</td>
+      <td>25万</td>
+      <td>布林突破评分第一，技术评分94.46</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="alert">
+  <strong>手数计算：</strong>每只预算25万，下单时按实时价格算：<br>
+  手数 = 250000 ÷ 股价 ÷ 100（取整，向下取整）<br>
+  例：股价10元 → 250000÷10÷100 = 250手（25000股）<br>
+  例：股价50元 → 250000÷50÷100 = 50手（5000股）
+</div>
+
+<h2>三、买入操作指引</h2>
+<div class="step">
+  <div class="step-num">1</div>
+  <div class="step-content"><strong>周一 9:25-9:30 集合竞价</strong>：打开中信证券APP，对8只股票分别挂限价单或市价单。限价单建议挂周五收盘价+1%以内。</div>
+</div>
+<div class="step">
+  <div class="step-num">2</div>
+  <div class="step-content"><strong>或 9:30 开盘直接市价买入</strong>：最省心，但开盘价可能比周五收盘高1-3%。200万资金量不大，滑点影响有限。</div>
+</div>
+<div class="step">
+  <div class="step-num">3</div>
+  <div class="step-content"><strong>买入后记录</strong>：把实际买入价和手数记入 <code>outputs/positions.json</code>（持仓跟踪文件），之后每天收盘后跑信号判断是否该卖。</div>
+</div>
+<div class="step">
+  <div class="step-num">4</div>
+  <div class="step-content"><strong>T+1 注意</strong>：周一买入的股票，周二才能卖出。这是A股规则。</div>
+</div>
+
+<h2>四、卖出规则（何时卖）</h2>
+<table>
+  <thead>
+    <tr><th>买入信号</th><th>卖出条件</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="tag tag-dual">MACD+布林</span></td>
+      <td>MACD死叉 <strong>或</strong> 跌破布林中轨</td>
+      <td>任一触发即卖，双重保护</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-macd">MACD金叉</span></td>
+      <td>MACD死叉（DIF下穿DEA）</td>
+      <td>每天收盘后跑信号检测</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-ma">均线多头</span></td>
+      <td>5日均线下穿20日均线</td>
+      <td>均线死叉即趋势结束</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-boll">布林突破</span></td>
+      <td>收盘跌破布林中轨</td>
+      <td>中轨是布林带多空分界</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="alert alert-red">
+  <strong>通用止损（必须执行）：</strong>任何股票亏损达 <strong>8%</strong> 无条件卖出，不等信号。<br>
+  例：25万买入，跌到23万（亏2万）立即止损。
+</div>
+
+<h2>五、每日操作流程</h2>
+<div class="step">
+  <div class="step-num">1</div>
+  <div class="step-content"><strong>收盘后（15:30左右）</strong>：跑选股程序，看持仓股是否出现卖出信号 + 全市场是否出现新买入机会。</div>
+</div>
+<div class="step">
+  <div class="step-num">2</div>
+  <div class="step-content"><strong>晚上看一眼报告</strong>：有卖出信号 → 次日开盘卖；有新买入信号 → 次日开盘买。无信号 → 不操作。</div>
+</div>
+<div class="step">
+  <div class="step-num">3</div>
+  <div class="step-content"><strong>次日 9:30 开盘</strong>：按报告执行买卖，2分钟搞定。白天不用盯盘。</div>
+</div>
+
+<h2>六、板块分布</h2>
+<div class="summary" style="font-size:13px;">
+  黄金（3只）：中金黄金、四川黄金、紫金矿业 — 板块共振强，但集中度偏高<br>
+  制造（1只）：中国船舶<br>
+  科技（2只）：领益智造、紫光股份<br>
+  医药（1只）：恒瑞医药<br>
+  化工（1只）：蓝晓科技<br>
+  <span style="color:#888;">提示：黄金占3/8仓位（37.5%），如果觉得偏高，可将紫金矿业替换为长盛轴承(sz300718，布林突破评分82.68)以分散风险。</span>
+</div>
+
+<div class="footer">
+  本计划由 westock-tool（腾讯自选股数据）选股 + vnpy 策略框架生成。<br>
+  数据截止 2026-07-03 收盘。信号有滞后性，实盘收益会低于回测。投资有风险，决策需谨慎。
+</div>
+
+</div>
+</body>
+</html>

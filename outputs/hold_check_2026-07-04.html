@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>持仓信号检测 - 2026-07-04</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Microsoft YaHei',Arial,sans-serif; background:#f5f5f5; color:#222; line-height:1.6; padding:16px; }
+.container { max-width:1000px; margin:0 auto; background:#fff; border-radius:12px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+h1 { font-size:20px; font-weight:500; border-bottom:3px solid #e94560; padding-bottom:10px; margin-bottom:8px; }
+.meta { color:#888; font-size:13px; margin-bottom:16px; }
+.summary { display:flex; gap:12px; margin:12px 0; flex-wrap:wrap; }
+.summary-item { padding:8px 16px; border-radius:8px; font-size:14px; }
+.summary-sell { background:#fdecea; color:#c62828; }
+.summary-hold { background:#e8f5e9; color:#2e7d32; }
+.summary-watch { background:#fff3e0; color:#e65100; }
+table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13px; }
+th { background:#16213e; color:#fff; padding:10px 8px; text-align:left; font-weight:500; font-size:12px; }
+td { padding:10px 8px; border-bottom:1px solid #eee; vertical-align:top; }
+tr:nth-child(even) { background:#f9f9f9; }
+.price-cell { font-family:Consolas,monospace; }
+.alert { background:#fff3cd; border:1px solid #ffc107; border-radius:8px; padding:12px 16px; margin:12px 0; font-size:13px; }
+.footer { margin-top:24px; padding-top:12px; border-top:1px solid #eee; color:#aaa; font-size:11px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>持仓信号检测</h1>
+<div class="meta">检测日期：2026-07-04 | 数据截止：最新收盘 | 止损线：亏损8%</div>
+<div class="summary">
+  <div class="summary-item summary-sell">卖出：1 只</div>
+  <div class="summary-item summary-watch">观望/减仓：1 只</div>
+  <div class="summary-item summary-hold">持有：1 只</div>
+</div>
+<table>
+<thead><tr>
+  <th>股票</th><th>最新价</th><th>盈亏</th><th>均线状态</th><th>MACD状态</th><th>布林状态</th><th>5日/20日涨跌</th><th>卖出信号</th><th>建议</th>
+</tr></thead>
+<tbody>
+
+        <tr style="background:#fdecea">
+          <td><strong>明泰铝业</strong><br><span style="color:#999;font-size:11px">sh601677 | MACD金叉</span></td>
+          <td class="price-cell">15.78</td>
+          <td><span style="color:#e94560">-15.0%</span></td>
+          <td>非多头✗<br><span style="font-size:11px;color:#888">MA5:16.11 MA20:16.68</span></td>
+          <td>死叉✗<br><span style="font-size:11px;color:#888">DIF:-0.466 DEA:-0.368</span></td>
+          <td>中轨下方✗<br><span style="font-size:11px;color:#888">位置:9.0%</span></td>
+          <td>-3.8% / -16.5%</td>
+          <td><span style="color:#e94560">⚠ 止损(亏损-15.0%)</span></td>
+          <td><strong style="color:#e94560">卖出</strong></td>
+        </tr>
+        <tr style="background:#fff8e1">
+          <td><strong>招商证券</strong><br><span style="color:#999;font-size:11px">sh600999 | 均线多头</span></td>
+          <td class="price-cell">21.82</td>
+          <td><span style="color:#2e7d32">+0.0%</span></td>
+          <td>多头✓<br><span style="font-size:11px;color:#888">MA5:21.75 MA20:19.4</span></td>
+          <td>金叉✓<br><span style="font-size:11px;color:#888">DIF:1.292 DEA:1.061</span></td>
+          <td>中轨上方✓<br><span style="font-size:11px;color:#888">位置:83.0%</span></td>
+          <td>+6.5% / +27.4%</td>
+          <td><span style="color:#ff9800">⚠ MACD红柱缩短(预警)</span></td>
+          <td><strong style="color:#ff9800">观望/减仓</strong></td>
+        </tr>
+        <tr style="">
+          <td><strong>宝新能源</strong><br><span style="color:#999;font-size:11px">sz000690 | 通用</span></td>
+          <td class="price-cell">4.69</td>
+          <td><span style="color:#e94560">-3.9%</span></td>
+          <td>非多头✗<br><span style="font-size:11px;color:#888">MA5:4.73 MA20:5.04</span></td>
+          <td>死叉✗<br><span style="font-size:11px;color:#888">DIF:-0.178 DEA:-0.128</span></td>
+          <td>中轨下方✗<br><span style="font-size:11px;color:#888">位置:17.0%</span></td>
+          <td>-0.6% / -19.6%</td>
+          <td><span style="color:#2e7d32">无卖出信号</span></td>
+          <td><strong style="color:#2e7d32">持有</strong></td>
+        </tr>
+</tbody>
+</table>
+<div class="alert">
+<strong>卖出规则：</strong><br>
+• MACD类买入 → MACD死叉(DIF下穿DEA)卖出<br>
+• 均线多头买入 → 5日均线下穿20日均线卖出<br>
+• 布林突破买入 → 收盘跌破布林中轨卖出<br>
+• 通用止损 → 任何股票亏损8%无条件卖出<br>
+• 预警 → MACD红柱缩短表示动能减弱，可减仓观望
+</div>
+<div class="footer">数据源：腾讯自选股(westock-data) | 信号检测已存入 trade.db | 投资有风险，决策需谨慎</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,2 @@
+﻿strategy,stock,initial_cash,final_value,total_return,annual_return,sharpe_ratio,max_drawdown,total_trades,win_trades,lose_trades,win_rate,pnl_net
+双均线交叉,000001,10000,10162.13,1.62,3.49,0,1.68,3,1,2,33.3,162.13
